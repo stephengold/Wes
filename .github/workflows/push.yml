@@ -5,9 +5,9 @@ name: CI at GitHub
 on: [push]
 
 jobs:
-  Java17-Linux64:
+  Java17-MacOSX_ARM64:
     if: contains(toJson(github.event.commits), '[ci skip] ') == false
-    runs-on: ubuntu-26.04
+    runs-on: xcode-27
     steps:
       - uses: actions/setup-java@v6
         with:
@@ -19,9 +19,9 @@ jobs:
           ./gradlew build install \
             --console=plain --stacktrace
 
-  Java21-MacOSX_ARM64:
+  Java21-Linux64:
     if: contains(toJson(github.event.commits), '[ci skip] ') == false
-    runs-on: xcode-27
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/setup-java@v6
         with:
