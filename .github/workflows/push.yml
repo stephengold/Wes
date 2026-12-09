@@ -33,24 +33,9 @@ jobs:
           ./gradlew build install \
             --console=plain --stacktrace
 
-  Java25-Windows64:
+  Java27-Windows64:
     if: contains(toJson(github.event.commits), '[ci skip] ') == false
     runs-on: windows-2025
-    steps:
-      - uses: actions/setup-java@v6
-        with:
-          distribution: 'liberica'
-          java-version: '25'
-      - uses: actions/checkout@v7
-      - uses: gradle/actions/setup-gradle@v6
-      - run: |
-          ./gradlew build install \
-            --console=plain --stacktrace
-        shell: bash
-
-  Java27-MacOSX64:
-    if: contains(toJson(github.event.commits), '[ci skip] ') == false
-    runs-on: macos-26-intel
     steps:
       - uses: actions/setup-java@v6
         with:
@@ -58,5 +43,7 @@ jobs:
           java-version: '27'
       - uses: actions/checkout@v7
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew build install --console=plain --stacktrace
-
+      - run: |
+          ./gradlew build install \
+            --console=plain --stacktrace
+        shell: bash
